@@ -115,7 +115,11 @@ class ReadersWritersMonitor:
         """
         with self.condition:
             # TODO: Replace 'pass' with your logic
-            pass
+            self.active_writers=0
+            print(f"Writer {writer_id} stops writing.Active writers={self.active_writers}")
+            print("Writer finished . Waking all waiting threads")
+            self.condition.notify_all()
+
 
 # Donot Change this
 class Reader(threading.Thread):
@@ -176,12 +180,12 @@ def main() -> None:
 
     #TODO: Create at least 3 Reader threads.
     readers = [
-        Reader(reader_id=1, monitor=monitor)
+        Reader(reader_id=1, monitor=monitor),Reader(reader_id=2, monitor=monitor),Reader(reader_id=3, monitor=monitor)
     ]
     
     #TODO: Create at least 2 writer threads.
     writers = [
-        Writer(writer_id=1, monitor=monitor)
+        Writer(writer_id=1, monitor=monitor),Writer(writer_id=1, monitor=monitor)
     ]
 
     all_threads = readers + writers

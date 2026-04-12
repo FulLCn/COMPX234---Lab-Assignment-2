@@ -79,7 +79,7 @@ class ReadersWritersMonitor:
             if self.active_readers==0:
                 print("No more readers - waking waiting threads")
                 self.condition.notify_all()
-                
+
 
     def start_write(self, writer_id: int) -> None:
         """
@@ -94,7 +94,15 @@ class ReadersWritersMonitor:
         """
         with self.condition:
             # TODO: Replace 'pass' with your logic
-            pass
+            self.waiting_writers+=1
+            print(f"Writer {writer_id} is waiting to write.Waiting writers={self.waiting_writers}")
+
+            while self.active_readers>0 or self.active_writers>0:
+                self.condition.wait()
+            
+            self.waiting_writers-=1
+            self.active_writers+=1
+            print(f"Writer {writer_id} starts writing.Active writers ={self.active_writers}")
 
     def end_write(self, writer_id: int) -> None:
         """

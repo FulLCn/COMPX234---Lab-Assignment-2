@@ -73,7 +73,13 @@ class ReadersWritersMonitor:
         """
         with self.condition:
             # TODO: Replace 'pass' with your logic
-            
+            self.active_readers-=1
+            print(f"Reader {reader_id} stops reading.Active readers")
+
+            if self.active_readers==0:
+                print("No more readers - waking waiting threads")
+                self.condition.notify_all()
+                
 
     def start_write(self, writer_id: int) -> None:
         """

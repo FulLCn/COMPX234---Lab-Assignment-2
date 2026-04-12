@@ -200,6 +200,7 @@ def main() -> None:
         thread.join()
 
     # TODO: Print final message that simulation completed
+    print("finsh simulation")
 
 
 if __name__ == "__main__":

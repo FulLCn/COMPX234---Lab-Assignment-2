@@ -191,10 +191,13 @@ def main() -> None:
     all_threads = readers + writers
     
     # TODO: Start all threads
-    print("starting simulation()")
+    print("starting simulation(2 writer 3 reader)")
+    for thread in all_threads:
+        thread.start()
     
     # TODO: Wait for all threads to finish
-
+    for thread in all_threads:
+        thread.join()
 
     # TODO: Print final message that simulation completed
 
